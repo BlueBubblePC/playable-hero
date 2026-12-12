@@ -1,5 +1,7 @@
 # Playable Hero 中文使用说明
 
+**[下载 Skill 安装包](https://github.com/BlueBubblePC/3/releases/download/v0.3.0/playable-hero-0.3.0-skill.zip)** · [下载两个演示并查看版本说明](https://github.com/BlueBubblePC/3/releases/tag/v0.3.0) · [English](README.md)
+
 从本地 React 项目中取出一个能独立试用的功能，保留原组件和业务计算逻辑，再用相同输入对照原应用和演示页。适合官网试用、文档示例、产品评审和缺陷复现。
 
 例如，客户想试试你的 CSV 导入工具。你可以让他带自己的多行数据来验证，试出重复列名会怎样报错，再切换成反向转换，整个过程无需注册。

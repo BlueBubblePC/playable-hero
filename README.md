@@ -2,7 +2,9 @@
 
 Turn a feature in a local React app into a working, shareable demo. Start with a label from the UI. Find the component and its callers, reuse the real implementation, supply any necessary sample data, then replay the same workflow against the original and the built page.
 
-[中文使用说明](README.zh-CN.md) · [Skill instructions](skills/playable-hero/SKILL.md) · [Field tests](docs/verification.md) · [MIT](LICENSE)
+**[Download the Skill](https://github.com/BlueBubblePC/3/releases/download/v0.3.0/playable-hero-0.3.0-skill.zip)** · [Demo files and release notes](https://github.com/BlueBubblePC/3/releases/tag/v0.3.0) · [中文使用说明](README.zh-CN.md)
+
+[Skill instructions](skills/playable-hero/SKILL.md) · [Field tests](docs/verification.md) · [MIT](LICENSE)
 
 > “Let someone try our CSV importer without signing up. Keep the actual parser. Show what happens with duplicate column names. Give me a single HTML file I can send to a reviewer.”
 
