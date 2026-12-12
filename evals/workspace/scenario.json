@@ -1,0 +1,25 @@
+{
+  "viewport": { "width": 390, "height": 844 },
+  "steps": [
+    { "action": "click", "role": "button", "name": "Reset theme" },
+    { "action": "fill", "label": "Brand color", "value": "#oops" },
+    { "action": "observe", "testId": "invalid", "as": "recovery", "read": "text", "expect": "Enter a six-digit hex color." },
+    { "action": "fill", "label": "Brand color", "value": "#ffffff" },
+    { "action": "observe", "testId": "contrast", "as": "maxContrast", "read": "text", "expect": "21.00:1" },
+    { "action": "observe", "testId": "preview", "as": "darkText", "read": "css", "property": "color", "expect": "rgb(0, 0, 0)" },
+    { "action": "fill", "label": "Brand color", "value": "#7c3aed" },
+    { "action": "press", "label": "Corner radius", "key": "ArrowRight" },
+    { "action": "observe", "testId": "preview", "as": "radius", "read": "css", "property": "border-radius", "expect": "13px" },
+    { "action": "observe", "testId": "preview", "as": "brand", "read": "css", "property": "background-color", "expect": "rgb(124, 58, 237)" },
+    { "action": "observe", "testId": "preview", "as": "lightText", "read": "css", "property": "color", "expect": "rgb(255, 255, 255)" },
+    { "action": "observe", "testId": "contrast", "as": "contrast", "read": "text", "expect": "5.70:1" },
+    { "action": "click", "role": "button", "name": "Save" },
+    { "action": "observe", "testId": "result", "as": "saved", "read": "text", "expect": "Saved" },
+    { "action": "download", "role": "button", "name": "Export", "as": "theme", "filename": "theme.css", "sha256": "36ef857eff3b535a13c860e1f4205d6caae1ca59be76207b8c38284674c88d7d" },
+    { "action": "click", "role": "button", "name": "Reset theme" },
+    { "action": "observe", "label": "Brand color", "as": "restoredColor", "read": "value", "expect": "#315cff" },
+    { "action": "observe", "label": "Corner radius", "as": "restoredRadius", "read": "value", "expect": "12" },
+    { "action": "click", "role": "button", "name": "Save" },
+    { "action": "observe", "testId": "result", "as": "restored", "read": "text", "expect": "Saved" }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "playable-hero",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Extract a working React feature into a standalone playground and compare its behavior with the source.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "try": "npm run package:skill && node evals/run.mjs --try-workspace",
+    "dev": "vite examples/gallery --host 127.0.0.1",
+    "build:gallery": "tsc -p examples/gallery/tsconfig.json && vite build examples/gallery",
+    "test:gallery": "node examples/gallery/check.mjs",
+    "test": "node --test --test-concurrency=2 tests/*.test.mjs",
+    "pretest:extraction": "npm run package:skill",
+    "setup:upstream": "npm --prefix evals/upstream/swift-calc ci --ignore-scripts --no-audit --no-fund",
+    "test:extraction": "node evals/run.mjs",
+    "check:skill": "node scripts/check-skill.mjs",
+    "package:skill": "node scripts/package-skill.mjs",
+    "build": "npm run check:skill && npm run build:gallery && npm run package:skill",
+    "hero": "node skills/playable-hero/scripts/hero.mjs",
+    "analyze:feature": "node skills/playable-hero/scripts/analyze-feature.mjs",
+    "scaffold:demo": "node skills/playable-hero/scripts/scaffold-demo.mjs",
+    "verify:demo": "node skills/playable-hero/scripts/verify-demo.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@playwright/test": "1.66.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "vite": "7.3.8",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "5.9.3",
+    "fflate": "0.8.3"
+  }
+}

@@ -1,0 +1,65 @@
+.root {
+  --demo-accent: #204bbc;
+  --demo-line: #bcc5d5;
+  --demo-panel: #f1f5fa;
+  --demo-ink: #15273a;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--demo-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--demo-ink);
+  font: 400 16px/1.5 system-ui, sans-serif;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.root, .root *, .root *::before, .root *::after { box-sizing: border-box; min-width: 0; }
+.root :is(h2, p, pre) { margin: 0; }
+.root h2 { font: 650 1.375rem/1.25 system-ui, sans-serif; letter-spacing: -.02em; }
+.root label { font-weight: 600; }
+.root :is(button, textarea, input, select) {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--demo-line);
+  border-radius: 6px;
+  padding: 9px 12px;
+  background: #fff;
+  max-width: 100%;
+}
+.root button { cursor: pointer; min-height: 44px; }
+.root button:hover:enabled { border-color: var(--demo-accent); }
+.root button:disabled { opacity: .55; cursor: default; }
+.root button.primary { background: var(--demo-accent); color: #fff; border-color: var(--demo-accent); }
+.root button[aria-pressed="true"] { color: var(--demo-accent); border-color: currentColor; box-shadow: inset 0 0 0 1px; }
+.root :focus-visible { outline: 3px solid var(--demo-accent); outline-offset: 3px; }
+.root textarea { width: 100%; resize: vertical; }
+.root input { width: 100%; }
+.root input[type="range"] { accent-color: var(--demo-accent); min-height: 32px; padding: 0; margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; max-width: 100%; }
+.status, .error { font-size: .925rem; color: #495971; }
+.error { color: #9f2826; }
+.root .output, .preview {
+  background: var(--demo-panel);
+  width: 100%;
+  padding: 16px;
+  border-radius: 6px;
+}
+.root .output { max-height: 24rem; overflow: auto; font: 15px/1.5 monospace; }
+.dot { display: inline-block; width: .9em; height: .9em; border-radius: 100%; margin-inline-end: 8px; }
+.swatch { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.swatch > div { width: 64px; height: 64px; border-radius: 6px; }
+.swatch code { font-size: 1em; }
+.column {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  width: 100%;
+  padding-block: 12px;
+  background: #fff;
+  font: 19px/1.55 Georgia, serif;
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+playable-runs/
+.playable-eval-*/
+artifacts/
+public/downloads/
+*.tsbuildinfo
+*.log
+.env
+.env.*
+.DS_Store
+tests/.*/

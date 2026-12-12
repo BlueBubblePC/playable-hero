@@ -1,0 +1,93 @@
+{
+  "kind": "playable-hero/run",
+  "schemaVersion": 1,
+  "entry": "src/tools/csv-json-converter/index.tsx",
+  "export": "default",
+  "output": "validated",
+  "status": "verified",
+  "stage": "done",
+  "dependencies": {
+    "typescript": {
+      "name": "typescript",
+      "version": "5.9.3"
+    },
+    "react": {
+      "name": "react",
+      "version": "18.3.1"
+    },
+    "react-dom/client": {
+      "name": "react-dom",
+      "version": "18.3.1"
+    },
+    "vite": {
+      "name": "vite",
+      "version": "8.4.1"
+    },
+    "@playwright/test|playwright": {
+      "name": "playwright",
+      "version": "1.66.0"
+    }
+  },
+  "replacements": [],
+  "review": [
+    {
+      "file": "src/index.css",
+      "line": 1,
+      "kind": "css-global"
+    }
+  ],
+  "generated": {
+    "embed": "iframe-or-separate-document",
+    "directory": "dist"
+  },
+  "inputs": {
+    "src/tools/csv-json-converter/index.tsx": "0dd4049f1d70a21414f0cd1ace524604d13504a1741d576c559bf7ec5473c308",
+    "src/tools/csv-json-converter/parser.ts": "aed2d1cbcaada3eafbb9ed16aeb4a0a607529baef633e3b548beb0bf91af6633",
+    "src/index.css": "0e270d7c8df301c4baff1107236c7faf1d86d670662b2e68c00ed3d14428d45e",
+    "scenario.mjs": "e0dd64c6813d438f66b5466e33f05f1382946c3c11a0eb8311fc335c73eaf880",
+    "vite.config.ts": "6dc0ce25c4170ac9fbadb4dbd19ca5c2ceb57b9c5efc5090b82e2923f53dd679",
+    "package.json": "8ce33130d1716e0d7c987e4f605dbd4b5f0e69613563fadf2ea98c1467061d21",
+    "package-lock.json": "c5813f25ddd1d82a6881596049ca75cd807fce5d5137ea08ddf908d4e82bd2a1",
+    "tsconfig.json": "497a45ed72ad594339a4a860d67c36834e7121bf65374b6b1a353e0a939d9346",
+    "postcss.config.js": "47f2dff3208826bf663a9ca490b376a130a8153e0e8e713aed09b9f42289a3bd",
+    "tailwind.config.js": "878490618bede275ead24f18093a4954f1903ecd4cf68ded8d0159e24cb1d2b6",
+    "validated/main.tsx": "93844fa59dfe74b348cee652ba1ea94358e526d4d630429d725170d757c4c601",
+    "validated/index.html": "9c6161bfb09de758cc25aca1b6b23bb3b2007299c2ce257f9e776376b9e9bac8",
+    "validated/network-guard.ts": "cdeac54f2656ef773a0a46325ab72bad95786817a928048d9b765162d803be30",
+    "validated/typecheck.mjs": "04791e73bd0f86edc367f3f269d22e92ff8911b57561bc129b210088d56db153",
+    "validated/tsconfig.json": "07b66d5b59c9bdf26750b52ecd5e213b4fc2e91ffbb3ae9e628cb324ccc11935",
+    "validated/vite.config.mjs": "3a4d8b5dfcb763c1c7774668903609a772fb5f2847a13c07d91d320ef5f7d7ed"
+  },
+  "sourceBuild": {
+    "directory": "dist",
+    "sha256": "1821a8c89feea08ac7200bffccba5d3adc9c73b6f5aed7a6bbb94eeb96fe3635"
+  },
+  "artifact": {
+    "sha256": "396941f1c5e8baa0a5527d7812589eaa23721e2993cfc5afc23203a35fe1a7a0",
+    "bytes": 185446,
+    "files": [
+      {
+        "path": "assets/index-BBT_A2UH.js",
+        "bytes": 148524,
+        "sha256": "636d5d32916cb62f88ca0b99742608753bbfd2994dcca6e0ececd0001b2f6472"
+      },
+      {
+        "path": "assets/index-DarPvUnS.css",
+        "bytes": 36092,
+        "sha256": "37dc624b9c7ec706b8cba7979cddaf9ce6370fe4dfd10f2e127b3695a2cd39e7"
+      },
+      {
+        "path": "index.html",
+        "bytes": 830,
+        "sha256": "0dc4eb72ba91c596d610edbadff8b858d203b533db5e7ec524fd59f57a8f60c6"
+      }
+    ]
+  },
+  "comparison": {
+    "file": "comparison.json",
+    "scenario": "scenario.mjs",
+    "passed": true,
+    "sha256": "f0eb33645af16d40d663b16b39e0d5a0a2a4b522cfa9082de8cc318af46cb654",
+    "firstDifference": null
+  }
+}

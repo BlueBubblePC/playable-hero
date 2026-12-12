@@ -1,0 +1,33 @@
+name: Check Playable Hero
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            evals/upstream/swift-calc/package-lock.json
+      - run: npm ci
+      - run: npm run setup:upstream
+      - run: npm exec -- playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm test
+      - run: npm run test:gallery
+      - run: npm run test:extraction
+      - uses: actions/upload-artifact@v4
+        with:
+          name: playable-hero-node-${{ matrix.node }}
+          path: |
+            public/downloads/*.zip
+            artifacts/*.json

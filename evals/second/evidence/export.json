@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "outputsEqual": true,
+  "firstDifference": null,
+  "demo": {
+    "outputs": {
+      "records": [
+        {
+          "id": "001",
+          "note": "red, blue"
+        },
+        {
+          "id": "002",
+          "note": "line 1\nline 2"
+        }
+      ],
+      "rows": [
+        [
+          "id",
+          "note"
+        ],
+        [
+          "001",
+          "red, blue"
+        ],
+        [
+          "002",
+          "line 1\nline 2"
+        ]
+      ],
+      "error": "Header names must be unique.",
+      "roundTrip": "id,note\n001,\"red, blue\"\n002,\"line 1\nline 2\"",
+      "tabSeparated": "id\tnote\n001\tred, blue\n002\t\"line 1\nline 2\""
+    },
+    "errors": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "networkViolations": [],
+    "status": 200,
+    "pageUrl": "http://127.0.0.1/standalone.html"
+  },
+  "transport": "http:",
+  "limitations": [
+    "Only the selected workflow was compared with the provided observations.",
+    "Browser policy blocked file: navigation. Playwright supplied the same HTML bytes as a single HTTP document. Opening a local file and file-origin behavior remain unverified."
+  ],
+  "output": "converter.html",
+  "bytes": 193216,
+  "sha256": "f0490afbee4d67bc372119a48b0393cae2f7e6bc5455f5b36ec212cf0a4fb8f7",
+  "notices": "notices.txt"
+}

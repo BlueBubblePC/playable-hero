@@ -1,0 +1,224 @@
+{
+  "archiveHash": "94d8ffbf6e56f29260180c899fd9d0c56ebdad27675ea06e64e469cbe3a6bd67",
+  "details": {
+    "constructedHost": true,
+    "scenarioSteps": 20,
+    "iframeParentApi": true,
+    "restartAfterSave": true,
+    "restartDuringSave": true,
+    "viewport": 390,
+    "html": {
+      "passed": true,
+      "outputsEqual": true,
+      "firstDifference": null,
+      "demo": {
+        "outputs": {
+          "recovery": "Enter a six-digit hex color.",
+          "maxContrast": "21.00:1",
+          "darkText": "rgb(0, 0, 0)",
+          "radius": "13px",
+          "brand": "rgb(124, 58, 237)",
+          "lightText": "rgb(255, 255, 255)",
+          "contrast": "5.70:1",
+          "saved": "Saved",
+          "theme": {
+            "filename": "theme.css",
+            "bytes": 81,
+            "sha256": "36ef857eff3b535a13c860e1f4205d6caae1ca59be76207b8c38284674c88d7d"
+          },
+          "restoredColor": "#315cff",
+          "restoredRadius": "12",
+          "restored": "Saved"
+        },
+        "errors": [],
+        "pageErrors": [],
+        "consoleErrors": [],
+        "networkViolations": [],
+        "status": 200,
+        "pageUrl": "http://127.0.0.1/standalone.html"
+      },
+      "transport": "http:",
+      "limitations": [
+        "Only the selected workflow was compared with the provided observations.",
+        "Browser policy blocked file: navigation. Playwright supplied the same HTML bytes as a single HTTP document. Opening a local file and file-origin behavior remain unverified."
+      ],
+      "output": ".playable-eval-D0asiY/editor.html",
+      "bytes": 240413,
+      "sha256": "6b87d2fda60886b1abdd4cf6bf28fca1da6240e030cddcdd22b962bf88229f00",
+      "notices": ".playable-eval-D0asiY/notices.txt"
+    }
+  },
+  "report": {
+    "kind": "playable-hero/run",
+    "schemaVersion": 1,
+    "entry": "src/features/ThemeEditor.tsx",
+    "export": "ThemeEditor",
+    "output": ".playable-eval-D0asiY/result",
+    "status": "verified",
+    "stage": "done",
+    "dependencies": {
+      "typescript": {
+        "name": "typescript",
+        "version": "5.9.3"
+      },
+      "react": {
+        "name": "react",
+        "version": "19.3.1"
+      },
+      "react-dom/client": {
+        "name": "react-dom",
+        "version": "19.3.1"
+      },
+      "vite": {
+        "name": "vite",
+        "version": "7.3.8"
+      },
+      "@playwright/test|playwright": {
+        "name": "@playwright/test",
+        "version": "1.66.0"
+      }
+    },
+    "replacements": [
+      {
+        "original": "src/projects.ts",
+        "replacement": "demo-adapters/projects.ts"
+      }
+    ],
+    "review": [
+      {
+        "file": "src/Workspace.tsx",
+        "line": 4,
+        "kind": "context"
+      },
+      {
+        "file": "src/Workspace.tsx",
+        "line": 7,
+        "kind": "context"
+      },
+      {
+        "file": "demo-adapters/Provider.tsx",
+        "line": 6,
+        "kind": "context"
+      }
+    ],
+    "generated": {
+      "embed": "iframe-or-separate-document",
+      "directory": "dist"
+    },
+    "inputs": {
+      "demo-adapters/projects.ts": "aafc3e2f9bd834530fc4763b74c6b780f3f23e22410fc4c4b1a58997fa3832e8",
+      "src/features/ThemeEditor.module.css": "dc38b848c16fdbea37ef626182402c0b2a98829ddfdc201d74e88e9d15230ab3",
+      "src/features/ThemeEditor.tsx": "7b8328e407b3412e454ecb3e54867ed21d07ce759000d230a110b960315ca750",
+      "src/theme.ts": "40e2601633eebb2bdcd3a056eb9fcaa3c47e10537c0f2084e16f9f353da4d8ce",
+      "src/Workspace.tsx": "f9c36b5f3c7f0888cca5b378aec67b7d520a722ae5e2153a131ab332980bf0f5",
+      "demo-adapters/Provider.tsx": "66d479ddfcf4f90c819080609cb4c7361d096ddbb612ef9804f53408f7d78bc4",
+      "scenario.json": "afd05b164bdbfdc32945f4d87b03960c68bdeef64d930f45f7c1843304dda7a9",
+      "demo-adapters/overrides.json": "50b9706dfd1eeed344fb076260cad51323afbe11b2723d0e43ccc9fabf2008d6",
+      "vite.config.ts": "74b7e8b2a59b56643962b1a0198a4446e032052e47b0c78babbed84e1f706318",
+      "package.json": "ca997911168c8172486ec82bb89a3d069608c78bbf1838c8e45a2b80134141a1",
+      "tsconfig.json": "71456067e4e7b4baf6937accd4bea8f831073d73b3b7c27e1e6c145ede69441f",
+      "playable.json": "1dcaf1f03659708a46df469226adbd67786b667f6734903b2206fe3f9ad04d1d",
+      ".playable-eval-D0asiY/result/main.tsx": "74f6c2346b9208d2e86f5be8ad67ce226139a47bbd558766c0906930becad928",
+      ".playable-eval-D0asiY/result/index.html": "9c6161bfb09de758cc25aca1b6b23bb3b2007299c2ce257f9e776376b9e9bac8",
+      ".playable-eval-D0asiY/result/network-guard.ts": "cdeac54f2656ef773a0a46325ab72bad95786817a928048d9b765162d803be30",
+      ".playable-eval-D0asiY/result/typecheck.mjs": "cde666b02c76d18bb2d05b51c863469925bbba6dfe49aa36d6ecfc884f686579",
+      ".playable-eval-D0asiY/result/tsconfig.json": "10f463f8997e2447b9d8105212142f30cdc4437e46b580fbb87904c94044a504",
+      ".playable-eval-D0asiY/result/vite.config.mjs": "a0d531344340fd80b415f99f8a877b273c91f19b2c22e4b1bb993060854dbff2",
+      "src/projects.ts": "c9b8c31b91fe3da4d952c807b9bfc969e88213bc6bc603b8ba2b028f043ccda5"
+    },
+    "artifact": {
+      "sha256": "89d311aadae52ddb07d7e142e4b78850ca7d016c5e6f50820ea345bd304ddc8a",
+      "bytes": 234827,
+      "files": [
+        {
+          "path": "assets/index-Blxb94Rb.css",
+          "bytes": 2788,
+          "sha256": "203581a354e8e31402b5388b64e6dc33cd27375b65b421657c8ec8b44c6a7654"
+        },
+        {
+          "path": "assets/index-OAvZ6CP3.js",
+          "bytes": 231209,
+          "sha256": "39bf2248903ffd368dc7fc429f7b55ff2f5724884d012a9c57a20117e48d2e0e"
+        },
+        {
+          "path": "index.html",
+          "bytes": 830,
+          "sha256": "db4dc0138727848fe5dc96d986ec23d229e4048628036eb98f62cdf47a1bdee0"
+        }
+      ]
+    },
+    "comparison": {
+      "file": "comparison.json",
+      "scenario": "scenario.json",
+      "passed": true,
+      "sha256": "513e7c9fecd58be3ea717d619f9afae795652de8bff87fc830d118cadb40e14c",
+      "firstDifference": null
+    }
+  },
+  "comparison": {
+    "schemaVersion": 1,
+    "passed": true,
+    "scenario": "scenario.json",
+    "sourceUrl": "http://127.0.0.1:5173/projects/public-project/editor",
+    "demoUrl": "http://127.0.0.1:36655/playable/",
+    "outputsEqual": true,
+    "firstDifference": null,
+    "source": {
+      "outputs": {
+        "recovery": "Enter a six-digit hex color.",
+        "maxContrast": "21.00:1",
+        "darkText": "rgb(0, 0, 0)",
+        "radius": "13px",
+        "brand": "rgb(124, 58, 237)",
+        "lightText": "rgb(255, 255, 255)",
+        "contrast": "5.70:1",
+        "saved": "Saved",
+        "theme": {
+          "filename": "theme.css",
+          "bytes": 81,
+          "sha256": "36ef857eff3b535a13c860e1f4205d6caae1ca59be76207b8c38284674c88d7d"
+        },
+        "restoredColor": "#315cff",
+        "restoredRadius": "12",
+        "restored": "Saved"
+      },
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "networkViolations": [],
+      "status": 200,
+      "pageUrl": "http://127.0.0.1:5173/projects/public-project/editor"
+    },
+    "demo": {
+      "outputs": {
+        "recovery": "Enter a six-digit hex color.",
+        "maxContrast": "21.00:1",
+        "darkText": "rgb(0, 0, 0)",
+        "radius": "13px",
+        "brand": "rgb(124, 58, 237)",
+        "lightText": "rgb(255, 255, 255)",
+        "contrast": "5.70:1",
+        "saved": "Saved",
+        "theme": {
+          "filename": "theme.css",
+          "bytes": 81,
+          "sha256": "36ef857eff3b535a13c860e1f4205d6caae1ca59be76207b8c38284674c88d7d"
+        },
+        "restoredColor": "#315cff",
+        "restoredRadius": "12",
+        "restored": "Saved"
+      },
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "networkViolations": [],
+      "status": 200,
+      "pageUrl": "http://127.0.0.1:36655/playable/"
+    },
+    "limitations": [
+      "Only the selected workflow and its observed outputs are compared in Chromium.",
+      "Monitoring continues for 450 ms after successful actions. Wait explicitly for longer operations in the scenario.",
+      "Scenario assertions must represent the requested behavior. Review the report before sharing it."
+    ]
+  }
+}

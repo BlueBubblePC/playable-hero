@@ -1,0 +1,108 @@
+import assert from 'node:assert/strict';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium, expect } from '@playwright/test';
+import { build, preview } from 'vite';
+
+const root = fileURLToPath(new URL('./', import.meta.url));
+const outDir = await mkdtemp(join(tmpdir(), 'gallery-check-'));
+const config = { root, build: { outDir, emptyOutDir: true }, logLevel: 'error' };
+let server;
+let browser;
+try {
+  await build(config);
+  server = await preview({ ...config, preview: { host: '127.0.0.1', port: 4173, strictPort: false } });
+  const url = server.resolvedUrls.local[0];
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('console', event => { if (event.type() === 'error') errors.push(event.text()); });
+  page.setDefaultTimeout(8000);
+  const fits = async () => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.goto(url);
+  const link = page.getByRole('link', { name: 'Download image' });
+  await expect(link).toHaveAttribute('download', 'sunset-compressed.webp');
+  await fits();
+  const comparison = page.getByRole('slider', { name: 'Image comparison' });
+  await comparison.press('ArrowRight');
+  await expect(comparison).toHaveValue('51');
+  const [file] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  const bytes = await readFile(await file.path());
+  assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(bytes.toString('ascii', 8, 12), 'WEBP');
+  await expect(page.getByTestId('compressed-size')).toHaveAttribute('title', bytes.length + ' bytes');
+
+  const requests = [];
+  page.on('request', request => { if (/^https?:/.test(request.url())) requests.push(request.url()); });
+  const input = page.getByLabel('Upload image file');
+  await input.setInputFiles({ name: 'bad.png', mimeType: 'image/png', buffer: Buffer.from('broken') });
+  await expect(page.getByRole('alert')).toContainText('valid JPEG');
+  await expect(link).toHaveCount(0);
+  const tiny = Buffer.from(await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 1;
+    return canvas.toDataURL().split(',')[1];
+  }), 'base64');
+  await input.setInputFiles({ name: 'pixel.png', mimeType: 'image/png', buffer: tiny });
+  const quality = page.getByRole('slider', { name: 'Quality' });
+  await quality.press('Home');
+  await quality.press('End');
+  await page.getByLabel('JPEG', { exact: true }).check();
+  await expect(link).toHaveAttribute('download', 'pixel-compressed.jpg');
+  await expect(page.getByTestId('size-change')).toContainText('larger');
+  await expect(quality).toHaveValue('100');
+  const [jpg] = await Promise.all([page.waitForEvent('download'), link.click()]);
+  const data = await readFile(await jpg.path());
+  assert.equal(data.readUInt16BE(0), 0xffd8);
+  await expect(page.getByTestId('compressed-size')).toHaveAttribute('title', data.length + ' bytes');
+  const transfer = await page.evaluateHandle(array => {
+    const files = new DataTransfer();
+    files.items.add(new File([new Uint8Array(array)], 'drop.png', { type: 'image/png' }));
+    return files;
+  }, Array.from(tiny));
+  await comparison.dispatchEvent('drop', { dataTransfer: transfer });
+  await transfer.dispose();
+  await expect(link).toHaveAttribute('download', 'drop-compressed.jpg');
+  await page.getByRole('button', { name: 'Reset sample' }).click();
+  await expect(quality).toHaveValue('75');
+  await expect(link).toHaveAttribute('download', 'sunset-compressed.webp');
+  assert.deepEqual(requests, []);
+  console.log('PASS image drop, local upload, growth, corruption recovery, comparison, format and actual download bytes.');
+
+  await page.goto(url + '?demo=library');
+  await expect(page.getByRole('status')).toHaveText('12 patterns');
+  await page.getByRole('searchbox').fill('image');
+  await page.getByRole('button', { name: 'Input', exact: true }).click();
+  await expect(page.getByRole('status')).toHaveText('2 patterns');
+  await page.getByRole('button', { name: /Drop zone/ }).click();
+  await expect(page.getByRole('heading', { name: 'Drop zone' })).toBeVisible();
+  await page.getByRole('searchbox').fill('badquery');
+  await expect(page.getByText('Nothing selected')).toBeVisible();
+  await page.getByRole('button', { name: 'Show all patterns' }).click();
+  await expect(page.getByRole('status')).toHaveText('12 patterns');
+  await fits();
+  console.log('PASS search, category, selection, no matches and recovery.');
+
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: undefined }));
+  await page.goto(url + '?demo=type&embed=1');
+  await page.getByLabel('Your words').fill('Watch this type.');
+  await page.getByLabel('Typeface').selectOption('Georgia');
+  await page.getByRole('slider', { name: 'Font size' }).press('End');
+  const specimen = page.getByRole('paragraph').filter({ hasText: 'Watch this type.' });
+  await expect(specimen).toHaveCSS('font-size', '72px');
+  await page.getByRole('button', { name: 'Copy CSS' }).click();
+  await expect(page.getByLabel('Generated typography CSS')).toBeVisible();
+  await expect(page.getByLabel('Generated typography CSS')).toContainText('font-size: 72px');
+  await page.getByRole('button', { name: 'Reset type' }).click();
+  await expect(page.getByRole('slider', { name: 'Font size' })).toHaveValue('40');
+  await fits();
+  assert.deepEqual(errors, []);
+  console.log('PASS typography, CSS fallback, reset, 390px layout and standalone route.');
+} finally {
+  await browser?.close();
+  if (server) await new Promise(resolve => server.httpServer.close(resolve));
+  await rm(outDir, { recursive: true, force: true });
+}

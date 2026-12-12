@@ -1,0 +1,10 @@
+{
+  "status": "verified",
+  "recordedStatus": "verified",
+  "fresh": true,
+  "changed": [],
+  "artifactChanged": false,
+  "sourceChanged": false,
+  "comparisonChanged": false,
+  "scope": "Checks recorded local files only. Re-run for a live source URL, backend, environment or plugin changes."
+}

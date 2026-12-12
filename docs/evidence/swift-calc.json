@@ -1,0 +1,253 @@
+{
+  "archiveHash": "94d8ffbf6e56f29260180c899fd9d0c56ebdad27675ea06e64e469cbe3a6bd67",
+  "details": {
+    "commit": "183b6aa51e624ee570b24e1622be842c52efae95",
+    "candidate": {
+      "entry": "src/components/calculators/ConversionCalculator.tsx",
+      "exportName": "ConversionCalculator",
+      "componentName": "ConversionCalculator",
+      "line": 79,
+      "evidence": [
+        "Renders JSX or React elements",
+        "Used at one JSX location",
+        "Matches interface text near line 34"
+      ],
+      "usages": [
+        {
+          "file": "src/App.tsx",
+          "line": 124,
+          "props": [
+            "calculate"
+          ]
+        }
+      ],
+      "props": [
+        {
+          "name": "calculate",
+          "required": true,
+          "type": "(expression: string) => string",
+          "callback": true
+        }
+      ]
+    },
+    "generatedBindings": "// Review hook effects and provider requirements before mounting.\nimport { useCalculator } from \"../src/hooks/useCalculator\"\n\nexport function useDemoProps() {\n  const demoState1 = useCalculator()\n  return {\n    calculate: demoState1.calculate,\n  }\n}\n",
+    "styles": [
+      "src/index.css"
+    ],
+    "upstreamFilesChecked": 33
+  },
+  "report": {
+    "kind": "playable-hero/run",
+    "schemaVersion": 1,
+    "entry": "src/components/calculators/ConversionCalculator.tsx",
+    "export": "ConversionCalculator",
+    "output": ".playable-eval-x0fJHa/result",
+    "status": "verified",
+    "stage": "done",
+    "dependencies": {
+      "typescript": {
+        "name": "typescript",
+        "version": "5.6.3"
+      },
+      "react": {
+        "name": "react",
+        "version": "18.3.1"
+      },
+      "react-dom/client": {
+        "name": "react-dom",
+        "version": "18.3.1"
+      },
+      "vite": {
+        "name": "vite",
+        "version": "5.4.19"
+      },
+      "@playwright/test|playwright": {
+        "name": "@playwright/test",
+        "version": "1.66.0"
+      }
+    },
+    "replacements": [],
+    "review": [
+      {
+        "file": "src/index.css",
+        "line": 1,
+        "kind": "css-global"
+      }
+    ],
+    "generated": {
+      "embed": "iframe-or-separate-document",
+      "directory": "dist"
+    },
+    "inputs": {
+      "src/components/calculators/ConversionCalculator.tsx": "e3b84e0d43cc4bb939cd9354af449d7547cafd2ca9fc979ac7cb4a89ca0e2279",
+      "src/types/calculator.ts": "63ca9ecad7817e9392a910e07f21131a25dd231cc33b5e121ad2374d41508aed",
+      ".playable-eval-x0fJHa/bindings.ts": "146cc66aa190555b5eabe85c104d38bc2efb63804dfee7e65babe756675e635c",
+      "src/hooks/useCalculator.ts": "c307ae20b300d51101844851b2c00ff7ef69d502c91b98b4d12e39b984103d67",
+      "src/index.css": "cc1a7ad0d019ddb1d32d0ecb588ba0ac26ce41d8625dd6c366348b25f83a28ec",
+      ".playable-eval-x0fJHa/scenario.mjs": "d5c50f94d476063f4a965b7f12c74df47dc01fddfbc5be225499e7360110030d",
+      "vite.config.ts": "68cf8ef4b31477755311ef5972407212525927d4343004d13f12d3fe3bc52030",
+      "package.json": "84bc111405772ae4282218eb4217592e3ca3601f59f89b468ffa517a6e7d48c2",
+      "package-lock.json": "db6e5952c13e1f001fc5c4848fdc8d7251e1e77ccf4742d038412c2a0ec2c024",
+      "tsconfig.json": "770b4140bbb581e2dfd9ea9946ffc9c75a1d86ba7d2db5f77c83e37cbdf9d808",
+      "tsconfig.app.json": "5dea726e0460f4b1c4c8cd0dab11544af8ae8f89445d8618f0d643762e2c5a0a",
+      "postcss.config.js": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc",
+      "tailwind.config.js": "316c86f90ec708a4e953dbba5f6064ddae1feb701754f872b599c4bc2a0aceb5",
+      ".playable-eval-x0fJHa/result/main.tsx": "5b33a61d64360cb6fc6096904a189a7da7b04c9ac39cfd2a3796c263b4849042",
+      ".playable-eval-x0fJHa/result/index.html": "9c6161bfb09de758cc25aca1b6b23bb3b2007299c2ce257f9e776376b9e9bac8",
+      ".playable-eval-x0fJHa/result/network-guard.ts": "cdeac54f2656ef773a0a46325ab72bad95786817a928048d9b765162d803be30",
+      ".playable-eval-x0fJHa/result/typecheck.mjs": "b520dd36183b2f87366754f318bade1b22f4a0965f220c118a568ac4b19252ec",
+      ".playable-eval-x0fJHa/result/tsconfig.json": "c25d8cda6b5a92a2105d2480d5c9bf4ee022ea396322d4d2cedcdfa34ec78aba",
+      ".playable-eval-x0fJHa/result/vite.config.mjs": "8646ba5d7cce363eba365dc2a0fbfcd953ed0f6dc088b41a8918277335a6a8b6"
+    },
+    "artifact": {
+      "sha256": "a66d1de79c93374853e44528bae3a2459ecbff76a88da577849159f6b966f8c8",
+      "bytes": 807700,
+      "files": [
+        {
+          "path": "assets/index-C6OFvYrf.js",
+          "bytes": 788887,
+          "sha256": "abb5aec23e8d7fa64fb06d06febd5b7db644458ee060b4b498c008988412dc6e"
+        },
+        {
+          "path": "assets/index-CwOYpa8E.css",
+          "bytes": 17983,
+          "sha256": "74e1ed8d0236ff685e20a81e3e98f2577e2462a9b68f5cbaf4b93668cdfbe540"
+        },
+        {
+          "path": "index.html",
+          "bytes": 830,
+          "sha256": "a2661bb5dad2c619441719677496df820f08c2b4df2c352d348c22ee39a33d84"
+        }
+      ]
+    },
+    "comparison": {
+      "file": "comparison.json",
+      "scenario": ".playable-eval-x0fJHa/scenario.mjs",
+      "passed": true,
+      "sha256": "ebcdbe51e80f14dc686010c9f6ede58227842c44daffa3e93f7a613cea8d5800",
+      "firstDifference": null
+    }
+  },
+  "comparison": {
+    "schemaVersion": 1,
+    "passed": true,
+    "scenario": ".playable-eval-x0fJHa/scenario.mjs",
+    "sourceUrl": "http://127.0.0.1:43689/",
+    "demoUrl": "http://127.0.0.1:45021/playable/",
+    "outputsEqual": true,
+    "firstDifference": null,
+    "source": {
+      "outputs": {
+        "readings": [
+          {
+            "amount": "1",
+            "from": "Meter",
+            "to": "Kilometer",
+            "text": "Result: 1 m = 0.001 km"
+          },
+          {
+            "amount": "2.54",
+            "from": "Centimeter",
+            "to": "Inch",
+            "text": "Result: 2.54 cm = 1 in"
+          },
+          {
+            "amount": "2.54",
+            "from": "Inch",
+            "to": "Centimeter",
+            "text": "Result: 2.54 in = 6.4516 cm"
+          },
+          {
+            "amount": "37",
+            "from": "Celsius",
+            "to": "Fahrenheit",
+            "text": "Result: 37 °C = 98.6 °F"
+          },
+          {
+            "amount": "-40",
+            "from": "Celsius",
+            "to": "Fahrenheit",
+            "text": "Result: -40 °C = -40 °F"
+          },
+          {
+            "amount": "-40",
+            "from": "Celsius",
+            "to": "Kelvin",
+            "text": "Result: -40 °C = 233.15 K"
+          },
+          {
+            "amount": "100",
+            "from": "Celsius",
+            "to": "Kelvin",
+            "text": "Result: 100 °C = 373.15 K"
+          }
+        ]
+      },
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "networkViolations": [],
+      "status": 200,
+      "pageUrl": "http://127.0.0.1:43689/"
+    },
+    "demo": {
+      "outputs": {
+        "readings": [
+          {
+            "amount": "1",
+            "from": "Meter",
+            "to": "Kilometer",
+            "text": "Result: 1 m = 0.001 km"
+          },
+          {
+            "amount": "2.54",
+            "from": "Centimeter",
+            "to": "Inch",
+            "text": "Result: 2.54 cm = 1 in"
+          },
+          {
+            "amount": "2.54",
+            "from": "Inch",
+            "to": "Centimeter",
+            "text": "Result: 2.54 in = 6.4516 cm"
+          },
+          {
+            "amount": "37",
+            "from": "Celsius",
+            "to": "Fahrenheit",
+            "text": "Result: 37 °C = 98.6 °F"
+          },
+          {
+            "amount": "-40",
+            "from": "Celsius",
+            "to": "Fahrenheit",
+            "text": "Result: -40 °C = -40 °F"
+          },
+          {
+            "amount": "-40",
+            "from": "Celsius",
+            "to": "Kelvin",
+            "text": "Result: -40 °C = 233.15 K"
+          },
+          {
+            "amount": "100",
+            "from": "Celsius",
+            "to": "Kelvin",
+            "text": "Result: 100 °C = 373.15 K"
+          }
+        ]
+      },
+      "errors": [],
+      "pageErrors": [],
+      "consoleErrors": [],
+      "networkViolations": [],
+      "status": 200,
+      "pageUrl": "http://127.0.0.1:45021/playable/"
+    },
+    "limitations": [
+      "Only the selected workflow and its observed outputs are compared in Chromium.",
+      "Monitoring continues for 450 ms after successful actions. Wait explicitly for longer operations in the scenario.",
+      "Scenario assertions must represent the requested behavior. Review the report before sharing it."
+    ]
+  }
+}

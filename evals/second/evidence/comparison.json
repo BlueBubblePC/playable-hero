@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "scenario": "scenario.mjs",
+  "sourceUrl": "http://127.0.0.1:32993/",
+  "demoUrl": "http://127.0.0.1:40341/playable/",
+  "outputsEqual": true,
+  "firstDifference": null,
+  "source": {
+    "outputs": {
+      "records": [
+        {
+          "id": "001",
+          "note": "red, blue"
+        },
+        {
+          "id": "002",
+          "note": "line 1\nline 2"
+        }
+      ],
+      "rows": [
+        [
+          "id",
+          "note"
+        ],
+        [
+          "001",
+          "red, blue"
+        ],
+        [
+          "002",
+          "line 1\nline 2"
+        ]
+      ],
+      "error": "Header names must be unique.",
+      "roundTrip": "id,note\n001,\"red, blue\"\n002,\"line 1\nline 2\"",
+      "tabSeparated": "id\tnote\n001\tred, blue\n002\t\"line 1\nline 2\""
+    },
+    "errors": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "networkViolations": [],
+    "status": 200,
+    "pageUrl": "http://127.0.0.1:32993/"
+  },
+  "demo": {
+    "outputs": {
+      "records": [
+        {
+          "id": "001",
+          "note": "red, blue"
+        },
+        {
+          "id": "002",
+          "note": "line 1\nline 2"
+        }
+      ],
+      "rows": [
+        [
+          "id",
+          "note"
+        ],
+        [
+          "001",
+          "red, blue"
+        ],
+        [
+          "002",
+          "line 1\nline 2"
+        ]
+      ],
+      "error": "Header names must be unique.",
+      "roundTrip": "id,note\n001,\"red, blue\"\n002,\"line 1\nline 2\"",
+      "tabSeparated": "id\tnote\n001\tred, blue\n002\t\"line 1\nline 2\""
+    },
+    "errors": [],
+    "pageErrors": [],
+    "consoleErrors": [],
+    "networkViolations": [],
+    "status": 200,
+    "pageUrl": "http://127.0.0.1:40341/playable/"
+  },
+  "limitations": [
+    "Only the selected workflow and its observed outputs are compared in Chromium.",
+    "Monitoring continues for 450 ms after successful actions. Wait explicitly for longer operations in the scenario.",
+    "Scenario assertions must represent the requested behavior. Review the report before sharing it."
+  ]
+}

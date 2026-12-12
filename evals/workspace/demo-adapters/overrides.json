@@ -1,0 +1,5 @@
+{
+  "modules": {
+    "src/projects.ts": "demo-adapters/projects.ts"
+  }
+}
