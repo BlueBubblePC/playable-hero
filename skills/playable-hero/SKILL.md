@@ -1,9 +1,12 @@
 ---
 name: playable-hero
 description: Extract a working React feature from a local codebase into a standalone interactive demo, embedded playground or isolated reproduction. Use when someone wants to try a product flow without the full app, compare behavior or refresh a prior demo. 适用于从现有项目提取功能、制作可交互演示、隔离复现和回归验证。
+license: LicenseRef-MITNC-1.0
 ---
 
 # Playable Hero
+
+Licensed under [MITNC-1.0](LICENSE). Preserve the license and its Section 2 restrictions when redistributing Playable Hero code. Keep host and third-party notices separate.
 
 Start with what the visitor should be able to do. Reuse the actual component and the operations that give the feature its value. Supply a separate demo environment and compare observed results.
 

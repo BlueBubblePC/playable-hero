@@ -98,6 +98,25 @@ test('status detects missing or altered evidence, source build, harness and demo
   assert.equal(result.artifactChanged,true)
 })
 
+test('generated pages carry the Skill license separately from the host license, even without --notices',async t=>{
+  const root=await host(t)
+  const original='Copyright the host project. Separate terms apply.\n'
+  await writeFile(join(root,'LICENSE'),original)
+  const report=await runPipeline(root,{...feature,props:'props.json'})
+  assert.equal(report.status,'built-unverified',report.error)
+  const license=await readFile(join(here,'../skills/playable-hero/LICENSE'),'utf8')
+  const folder=join(root,feature.out)
+  assert.equal(await readFile(join(root,'LICENSE'),'utf8'),original)
+  assert.equal(await readFile(join(folder,'LICENSE.playable-hero'),'utf8'),license)
+  const files=new Map(await Promise.all(report.artifact.files.map(async ({path})=>
+    [path,await readFile(join(folder,'dist',path),'utf8')])))
+  for (const html of [files.get('index.html'),inlineBuild(ts,files),inlineBuild(ts,files,original)]) {
+    const notice=html.match(/<template id="playable-hero-license">([\s\S]*?)<\/template>/)?.[1]
+    assert.equal(notice?.replaceAll('\r\n','\n'),license.replaceAll('\r\n','\n'))
+  }
+  assert.ok(inlineBuild(ts,files,original).includes(original))
+})
+
 test('single-file export keeps notices inert and refuses unbundled code, assets and styles',()=>{
   const html='<meta name="generator" content="playable-hero"><script type="module" crossorigin src="./assets/main.js"></script><link rel="stylesheet" href="./assets/theme.css"><body></body>'
   const bundle=(js='console.log("</body>")',css='button{color:red}')=>new Map([

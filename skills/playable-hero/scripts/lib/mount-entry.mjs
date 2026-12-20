@@ -1,4 +1,6 @@
-export const entryHtml = `<!doctype html>
+export function entryHtml(license) {
+  const notice = license.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+  return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -8,9 +10,11 @@ export const entryHtml = `<!doctype html>
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob: ws: wss:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Interactive demo</title>
 </head>
-<body style="margin:0"><div id="playable-root"></div><script type="module" src="./main.tsx"></script></body>
+<body style="margin:0"><div id="playable-root"></div><script type="module" src="./main.tsx"></script>
+<template id="playable-hero-license">${notice}</template></body>
 </html>
 `
+}
 
 export function entrySource({exportName, feature, provider, bindings, props, styles, adapted}) {
   const featureName = exportName === 'default' ? 'Feature' : '{ ' + exportName + ' as Feature }'
@@ -102,6 +106,10 @@ export function instructions(m) {
     '```',
     '',
     'Replace /demo/ with your static host path. Keep applicable upstream license notices. The diagnostic guard intercepts common network APIs and records attempts in window.__PLAYABLE_HERO_NETWORK__. It cannot sandbox untrusted code.',
+    '',
+    '## License notices',
+    '',
+    'Keep LICENSE.playable-hero with the generated Playable Hero wrapper code. The page includes its MITNC-1.0 notice in a template named playable-hero-license. Keep that notice intact when sharing the build or an HTML export. Your feature and third-party components retain their own licenses. Supply their applicable notices separately.',
     '',
     '## Source and sample environment',
     '',

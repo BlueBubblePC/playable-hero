@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Playable Hero now uses the source-available [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Read Section 2 before upgrading or redistributing. The [v0.3.0 release](https://github.com/BlueBubblePC/playable-hero/blob/v0.3.0/LICENSE) remains under MIT. Third-party licenses are unchanged.
+- The Skill ZIP contains the full license. Generated demo wrappers preserve it in their project files, static pages and single-file HTML exports. Additional notices for the host app and its dependencies stay separate.
+- Packaging and browser checks verify the license text and its delivery.
+
 ## 0.3.0
 
 - Find likely React feature entries using UI text and inspect props, styles and consumers.

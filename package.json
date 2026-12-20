@@ -1,9 +1,9 @@
 {
   "name": "playable-hero",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Extract a working React feature into a standalone playground and compare its behavior with the source.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "engines": {
     "node": ">=22.12"

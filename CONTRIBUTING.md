@@ -1,5 +1,7 @@
 # Contributing
 
+Please review [MITNC-1.0](LICENSE) before submitting changes. Only contribute work you have permission to distribute on these terms. Keep third-party materials clearly identified under their original licenses. The Skill's bundled license must match the repository license.
+
 Install Node 22.12+ and npm. Run from the repository root.
 
 ```sh

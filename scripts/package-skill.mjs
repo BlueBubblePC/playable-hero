@@ -25,6 +25,8 @@ await mkdir(output,{recursive:true})
 const archive=zipSync(entries,{level:9})
 const files=unzipSync(archive)
 assert.ok(files['playable-hero/SKILL.md'])
+assert.deepEqual(Buffer.from(files['playable-hero/LICENSE']),await readFile(join(project,'LICENSE')),
+  'The Skill ZIP must include the full project license')
 for(const [path, [source]] of Object.entries(entries)) assert.deepEqual(source,files[path])
 await writeFile(join(output,'playable-hero-skill.zip'),archive)
 console.log('Packaged',Object.keys(entries).length,'Skill files in public/downloads/playable-hero-skill.zip')

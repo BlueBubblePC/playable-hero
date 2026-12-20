@@ -2,9 +2,9 @@
 
 Turn a feature in a local React app into a working, shareable demo. Start with a label from the UI. Find the component and its callers, reuse the real implementation, supply any necessary sample data, then replay the same workflow against the original and the built page.
 
-**[Download the Skill](https://github.com/BlueBubblePC/3/releases/download/v0.3.0/playable-hero-0.3.0-skill.zip)** · [Demo files and release notes](https://github.com/BlueBubblePC/3/releases/tag/v0.3.0) · [中文使用说明](README.zh-CN.md)
+**[Download the Skill](https://github.com/BlueBubblePC/playable-hero/releases/download/v0.4.0/playable-hero-0.4.0-skill.zip)** · [Demo files and release notes](https://github.com/BlueBubblePC/playable-hero/releases/tag/v0.4.0) · [中文使用说明](README.zh-CN.md)
 
-[Skill instructions](skills/playable-hero/SKILL.md) · [Field tests](docs/verification.md) · [MIT](LICENSE)
+[![License MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE) · [License summary](#license) · [Skill instructions](skills/playable-hero/SKILL.md) · [Field tests](docs/verification.md)
 
 > “Let someone try our CSV importer without signing up. Keep the actual parser. Show what happens with duplicate column names. Give me a single HTML file I can send to a reviewer.”
 
@@ -28,7 +28,7 @@ The standalone page is saved as `artifacts/theme-editor.html`. Inspect `artifact
 
 ## Install the Skill
 
-Copy the entire [playable-hero directory](skills/playable-hero/) into your agent's skills folder. For Codex, a user-level location is `~/.agents/skills/playable-hero/SKILL.md`. For Claude Code use `~/.claude/skills/playable-hero/SKILL.md`. Alternatively unpack the Skill ZIP into the corresponding parent directory. Check for an existing installation before replacing it.
+Unpack the Skill ZIP into your agent's skills folder or copy the entire [playable-hero directory](skills/playable-hero/), including its license. For Codex, check that `~/.agents/skills/playable-hero/SKILL.md` exists. Preserve any local changes before replacing an installation.
 
 In a trusted local project, ask the agent to use `playable-hero` and describe a concrete visitor action. For example, “Extract the unit converter. Verify that 37 °C becomes 98.6 °F and that reversing the units still works. Tell me which dependencies changed.” A coding agent can inspect the original caller, write the necessary adapter and scenario, run the checks and hand back the result. You can also run the CLI yourself.
 
@@ -84,4 +84,14 @@ Each pass applies only to the selected Chromium workflow. View [test details and
 
 ## Development
 
-See [Contributing](CONTRIBUTING.md) for reproducible checks, package creation and the optional external field test. The [SwiftCalc fixture](evals/upstream/swift-calc/LICENSE) retains its original MIT license. The distributable Skill ZIP contains only the Skill, scripts, references, optional starters and its license.
+See [Contributing](CONTRIBUTING.md) for reproducible checks, package creation and the optional external field test. The distributable Skill ZIP contains only the Skill, scripts, references, optional starters and its license.
+
+## License
+
+Starting with **v0.4.0**, Playable Hero's own code, Skill, templates and documentation use the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). This is a source-available license. The exclusion in Section 2 conflicts with [Section 5 of the Open Source Definition](https://opensource.org/osd#persons-or-groups).
+
+- Independent users may use, modify, redistribute and sell the work under the license. Section 2(c) permits them to choose their tools for their own non-Anthropic purposes.
+- Section 2 excludes Anthropic, PBC and the other parties defined there. It reserves rights against those parties, including for crawling, text and data mining, model training and evaluation. Do not knowingly provide the work or its derivatives to excluded parties.
+- Keep the copyright and permission notices and Section 2 in copies or substantial portions. Section 2 also applies to redistribution, sublicensing and derivatives. New demos include the license for the Playable Hero wrapper in their HTML. Keep any additional notices for the app and dependencies.
+
+The change leaves [v0.3.0 under MIT](https://github.com/BlueBubblePC/playable-hero/blob/v0.3.0/LICENSE). Third-party code, including [SwiftCalc](evals/upstream/swift-calc/LICENSE) and the [DevCrate converter](evals/second/README.md), retains its original terms. The [full license](LICENSE) follows the [upstream template](https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE) with the Playable Hero copyright line.

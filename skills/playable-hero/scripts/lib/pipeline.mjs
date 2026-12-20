@@ -150,7 +150,7 @@ export async function runPipeline(projectRoot, plan, configPath) {
     await save(join(output,'original.json'),{...original,projectRoot:'.'})
     const paths=await sourceFiles(root,plan,generated)
     paths.push(configPath)
-    for (const file of ['main.tsx','index.html','network-guard.ts','typecheck.mjs','tsconfig.json','vite.config.mjs']) {
+    for (const file of ['LICENSE.playable-hero','main.tsx','index.html','network-guard.ts','typecheck.mjs','tsconfig.json','vite.config.mjs']) {
       paths.push(join(out,file))
     }
     for (const file of original.files) paths.push(file.path)
@@ -163,6 +163,11 @@ export async function runPipeline(projectRoot, plan, configPath) {
     const vite=join(dirname(require.resolve('vite/package.json')),'bin/vite.js')
     await execute(root,[vite,'build','--config',join(output,'vite.config.mjs')],report.stage)
     report.artifact=await inventory(dist)
+    const page=await readFile(join(dist,'index.html'),'utf8')
+    const license=await readFile(join(output,'LICENSE.playable-hero'),'utf8')
+    if (!page.replaceAll('\r\n','\n').includes(license.replaceAll('\r\n','\n'))) {
+      throw new Error('Build removed or changed the Playable Hero license. Check host HTML transforms or use --portable-config.')
+    }
     if (plan.scenario) {
       report.stage='comparison'
       if (originalBuild) sourceServer=await serveStatic(originalBuild,'/')

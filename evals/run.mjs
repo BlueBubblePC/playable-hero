@@ -30,7 +30,7 @@ const record=(name,data)=>writeFile(join(evidence,name+'.json'),JSON.stringify(d
 const readJson=async path=>JSON.parse(await readFile(path,'utf8'))
 async function exportWorkspace(dir,out) {
   const read=file=>readFile(join(repo,file),'utf8')
-  const notices=await Promise.all(['LICENSE','node_modules/react/LICENSE','node_modules/react-dom/LICENSE',
+  const notices=await Promise.all(['node_modules/react/LICENSE','node_modules/react-dom/LICENSE',
     'node_modules/scheduler/LICENSE','node_modules/vite/LICENSE.md'].map(async file=>{
       const notice=await read(file)
       return file+'\n'+notice.split('# Licenses of bundled dependencies')[0]
@@ -41,6 +41,10 @@ async function exportWorkspace(dir,out) {
   assert.equal(result.demo.outputs.theme.bytes,81)
   const html=await readFile(join(fixture,result.output))
   assert.equal(createHash('sha256').update(html).digest('hex'),result.sha256)
+  const terms=await read('LICENSE')
+  const document=html.toString('utf8').replaceAll('\r\n','\n')
+  assert.equal(document.split(terms.replaceAll('\r\n','\n')).length,2,'Include the Skill license exactly once')
+  assert.ok(document.includes('node_modules/react/LICENSE'),'Keep React notices in the same export')
   await writeFile(join(evidence,'theme-editor.html'),html)
   console.log('PASS standalone HTML editor replay via '+result.transport+' with notices and actual CSS download')
   return result

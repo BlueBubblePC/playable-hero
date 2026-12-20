@@ -4,6 +4,8 @@ For a new feature with no existing implementation, start by choosing what the vi
 
 Three reference components are included for closely related interactions.
 
+When copying or adapting a starter, include the [Playable Hero license](../LICENSE) and preserve the restrictions in Section 2. Keep any host or third-party notices alongside it.
+
 - [JSON formatter](../templates/transform/JsonFormatter.tsx) formats and downloads validated input while preserving numeric tokens.
 - [Palette explorer](../templates/explore/PaletteExplorer.tsx) supports searching and selecting colors.
 - [Reading width](../templates/adjust/ReadingWidth.tsx) exposes a layout value against readable text.

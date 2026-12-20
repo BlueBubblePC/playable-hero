@@ -167,8 +167,10 @@ export async function scaffoldDemo({projectRoot, entry, exportName, outDir, adap
     network:{policy:'blocked-by-default',observation:'window.__PLAYABLE_HERO_NETWORK__'},
     verification:{status:'not-run',required:'Compare observed results in source and built demo using verify-demo.mjs.'},
   }
+  const license = await readFile(new URL('../LICENSE', import.meta.url), 'utf8')
   const files = {
-    'index.html':entryHtml,
+    'LICENSE.playable-hero':license,
+    'index.html':entryHtml(license),
     'main.tsx':entrySource({
       exportName, feature:importPath(feature), provider:provider && importPath(provider),
       bindings:bindings && importPath(bindings), props, styles:sheets.map(importPath),

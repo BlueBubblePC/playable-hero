@@ -4,13 +4,29 @@ import {fileURLToPath} from 'node:url'
 import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
+import {createHash} from 'node:crypto'
 
 const repo=fileURLToPath(new URL('../',import.meta.url))
 const dir=join(repo,'skills/playable-hero')
 const source=path=>readFile(path,'utf8')
 const skill=await source(join(dir,'SKILL.md'))
-assert.match(skill,/^---\nname: playable-hero\ndescription: [^\n]{40,1024}\n---\n/)
-assert.equal(await source(join(dir,'LICENSE')),await source(join(repo,'LICENSE')))
+assert.match(skill,/^---\nname: playable-hero\ndescription: [^\n]{40,1024}\nlicense: LicenseRef-MITNC-1\.0\n---\n/)
+const license=(await source(join(repo,'LICENSE'))).replaceAll('\r\n','\n')
+assert.equal((await source(join(dir,'LICENSE'))).replaceAll('\r\n','\n'),license)
+// Pin the published template, allowing only the project copyright substitution.
+// https://github.com/the-shop/mitnc/blob/c60939f0d38bcd3368c16680de33d2cf96adb87a/LICENSE
+const owner='Copyright (c) 2026 Playable Hero contributors'
+assert.ok(license.includes(owner))
+const original=license.replace(owner,'Copyright (c) 2026 The Shop')
+assert.equal(createHash('sha256').update(original).digest('hex'),
+  '2090f6c6012b88de074e5c60de0a0fcd54bccae4b6250be747ebe0e90c9dfb71',
+  'Unexpected change to the MITNC-1.0 terms')
+const pkg=JSON.parse(await source(join(repo,'package.json')))
+const lock=JSON.parse(await source(join(repo,'package-lock.json')))
+assert.equal(pkg.license,'SEE LICENSE IN LICENSE')
+assert.equal(lock.packages[''].license,pkg.license)
+assert.equal(lock.packages[''].version,pkg.version)
+assert.equal(lock.version,pkg.version)
 let links=0, scripts=0
 for (const name of await readdir(dir,{recursive:true})) {
   const path=join(dir,name)

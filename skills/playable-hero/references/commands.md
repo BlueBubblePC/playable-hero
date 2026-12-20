@@ -52,7 +52,9 @@ Additional keys are `props`, `bindings`, `styles` (an ordered array of styleshee
 node "$HERO" export --dir playable-runs/review-1 --out handoff/editor.html --notices public-licenses.txt --json
 ```
 
-Export requires a fresh verified run, one JavaScript entry, optional bundled CSS and no other assets or chunks. Supply a reviewed project-relative text file with applicable notices. This option embeds the text in an inert template. Export replays the recorded scenario against the combined page and compares results with the previously recorded original. It writes a new file only on success. It does not re-run saves against the source.
+Export requires a fresh verified run, one JavaScript entry, optional bundled CSS and no other assets or chunks. Export replays the recorded scenario against the combined page and compares results with the previously recorded original. It writes a new file only on success. It does not re-run saves against the source.
+
+New runs include [MITNC-1.0](../LICENSE) for the generated Playable Hero code in `LICENSE.playable-hero` and in the page's `playable-hero-license` template. Keep the notice and Section 2 restrictions when sharing the wrapper. Use `--notices` to embed additional host and dependency notices in a separate template. Review the licenses of those components before sharing. Exporting an older build preserves its existing notices.
 
 Check `transport` and `limitations`. If Chromium policy explicitly blocks local navigation, the check supplies the exact HTML as a single intercepted HTTP response. That fallback cannot verify file-origin behavior. Browser permissions, storage and system clipboard may vary. A size or compatibility issue can make the regular `dist/` the better handoff.
 
